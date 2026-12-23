@@ -1,0 +1,80 @@
+---
+status: Open
+priority: High
+component: "the whole repository: server, web page, gate, CI"
+---
+
+# [ASFB-001] The board shows the open items of all repositories in the browser
+
+## Summary
+
+As the author of many repositories, I want to see the open items of all their backlogs on one
+board in the browser, so that I can go through them, filter them and decide what to refine next.
+
+## Description
+
+Each repository keeps its backlog as Markdown files in `docs/backlog/`. A registry file lists the
+repositories, a board file holds the order of the cards. Today the only views are a Markdown table
+and the output of a skill. With about 200 open items in nine repositories, neither lets you filter,
+search or open an item.
+
+This item is the first of several steps and only reads. Later steps bring the state Ready and a new
+board file, changes from the board, items from Jira, and an agent that works through the ranked
+cards.
+
+**What the page shows**:
+
+| Column | Items | Order |
+|---|---|---|
+| Open | status Open and no card in the board file's ranked column | priority, then ID |
+| Next | status Open with a card in the board file's ranked column | the board file |
+| In Progress | status In Progress | ID |
+
+- The item decides the column. A ranked card whose item is In Progress shows under In Progress.
+- A card shows ID, title, repository, priority, its epic and, where the board file has one, the
+  reason. An epic itself is no card.
+- A click opens the whole item, rendered, with a link to it on its forge.
+
+**How it is built**:
+
+- The server is Python with FastAPI, the page React with TypeScript and Vite. The server serves
+  the built page, so one command starts everything.
+- Items come through one interface with an adapter per source. The first and only adapter here
+  reads the backlog in a repository; one for Jira projects follows later.
+- The server reads the default branch of each remote in clones of its own and fetches about once a
+  minute. The page follows without a reload.
+
+## Scope decisions
+
+Decided by the author on 2026-12-23, unless marked:
+
+- React, TypeScript and Vite with FastAPI, over server-rendered HTML with a little JavaScript,
+  which needs no build but makes drag and drop and filters harder.
+- Built here rather than adopting [Backlog.md](https://github.com/MrLesk/Backlog.md): no order
+  across repositories was found in it, and every existing item would have to change its format and
+  file name. Its web page is the model for the handling.
+- No login. The address to listen on is a setting; the default is this machine only *(agent)*.
+- Started when needed, no permanent service.
+- Not in this item: any change to an item or the board file, the state Ready, Jira, repositories
+  without a backlog, forge issues.
+
+## Open questions
+
+- **How does the server get at `backlog.py` and `board.py`?** They ship with a Claude Code plugin
+  under a path that holds the plugin's version. And `backlog.py show` prints ID, status, priority
+  and title only, no epic and no text. Likely answer: both scripts get JSON output in
+  `xxthunder-agentic-skills`, and the path to them is a setting.
+- **What does the page look like?** The author picks from mockups before the first line of code.
+
+## Acceptance criteria
+
+- [ ] One command starts the board; the README names it and every setting
+- [ ] The page shows the items of every repository in the registry that has a backlog, in the
+      columns Open, Next and In Progress as described above
+- [ ] The page filters by repository, priority and epic, and searches ID and title
+- [ ] A click on a card shows the whole item and a link to it on its forge
+- [ ] A change pushed to a repository shows on the open page within two minutes, without a reload
+- [ ] A repository that cannot be read is named on the page with the reason; the others still show
+- [ ] The user's checkouts are unchanged: working tree, index and `HEAD`
+- [ ] `scripts/gate` runs all tests and linters of server and page, and CI runs it on every pull
+      request
