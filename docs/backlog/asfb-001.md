@@ -55,6 +55,17 @@ Decided by the author on 2026-12-23, unless marked:
   file name. Its web page is the model for the handling.
 - No login. The address to listen on is a setting; the default is this machine only *(agent)*.
 - Started when needed, no permanent service.
+- The page has two views of the same items, picked from three mockups with real data. Search,
+  filters and the opened item stay when switching between them *(agent)*:
+  - *List*, for reading and judging item by item: filters with counts on the left; in the middle
+    one line per item, with Open, Next and In Progress as tabs and Open grouped by priority,
+    repository or epic; on the right the whole item. It can be used with the keyboard alone.
+  - *Map*, for the overview: Open as a grid of repositories by priority, long cells shortened. A
+    click on a repository shows its items by epic. Next and In Progress stand beside the grid.
+- Dropped: three columns of cards. With about 100 items of one priority, Open is a long scroll
+  *(reason: agent)*.
+- A counter of the items already judged comes with the step that changes priorities, not here
+  *(agent)*.
 - Not in this item: any change to an item or the board file, the state Ready, Jira, repositories
   without a backlog, forge issues.
 
@@ -64,7 +75,6 @@ Decided by the author on 2026-12-23, unless marked:
   under a path that holds the plugin's version. And `backlog.py show` prints ID, status, priority
   and title only, no epic and no text. Likely answer: both scripts get JSON output in
   `xxthunder-agentic-skills`, and the path to them is a setting.
-- **What does the page look like?** The author picks from mockups before the first line of code.
 
 ## Acceptance criteria
 
