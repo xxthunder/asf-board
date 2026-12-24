@@ -1,6 +1,7 @@
 ---
 status: Open
 priority: High
+blocked_by: [XAS-114]
 component: "the whole repository: server, web page, gate, CI"
 ---
 
@@ -66,15 +67,12 @@ Decided by the author on 2026-12-23, unless marked:
   *(reason: agent)*.
 - A counter of the items already judged comes with the step that changes priorities, not here
   *(agent)*.
+- The server uses `backlog.py` and `board.py` as a Python package, taken from
+  `xxthunder-agentic-skills` at a fixed commit, and imports their functions
+  ([XAS-114](https://github.com/xxthunder/xxthunder-agentic-skills/blob/develop/docs/backlog/xas-114.md)).
+  No path into the installed plugin, no JSON output *(2026-12-24)*.
 - Not in this item: any change to an item or the board file, the state Ready, Jira, repositories
   without a backlog, forge issues.
-
-## Open questions
-
-- **How does the server get at `backlog.py` and `board.py`?** They ship with a Claude Code plugin
-  under a path that holds the plugin's version. And `backlog.py show` prints ID, status, priority
-  and title only, no epic and no text. Likely answer: both scripts get JSON output in
-  `xxthunder-agentic-skills`, and the path to them is a setting.
 
 ## Acceptance criteria
 
