@@ -1,7 +1,7 @@
 ---
 status: Open
 priority: High
-blocked_by: [XAS-114]
+blocked_by: [XAS-114, XAS-115, XAS-116]
 component: "the whole repository: server, web page, gate, CI"
 ---
 
