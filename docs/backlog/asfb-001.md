@@ -71,7 +71,11 @@ Decided by the author on 2026-12-23, unless marked:
   `xxthunder-agentic-skills` at a fixed commit, and imports their functions
   ([XAS-114](https://github.com/xxthunder/xxthunder-agentic-skills/blob/develop/docs/backlog/xas-114.md)).
   No path into the installed plugin, no JSON output *(2026-12-24)*.
-- Not in this item: any change to an item or the board file, the state Ready, Jira, repositories
+- An item with the status Ready, which
+  [XAS-113a](https://github.com/xxthunder/xxthunder-agentic-skills/blob/develop/docs/backlog/xas-113a.md)
+  adds to the backlog format, shows where it would show as Open, until Ready gets a column of its
+  own *(2026-12-28)*.
+- Not in this item: any change to an item or the board file, a column for Ready, Jira, repositories
   without a backlog, forge issues.
 
 ## Acceptance criteria
